@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Visibility Audit — Shopify — July 06, 2026</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: system-ui, -apple-system, sans-serif; color: #111827;
+         background: #f9fafb; line-height: 1.5; }
+  .page { max-width: 900px; margin: 0 auto; background: white;
+           padding: 0 0 3rem 0; box-shadow: 0 1px 3px rgba(0,0,0,.1); }
+  .cover { background: #1a56db; color: white; padding: 3rem 3rem 2.5rem;
+            display: flex; flex-direction: column; gap: 1rem; }
+  .cover-top { display: flex; justify-content: space-between; align-items: flex-start; }
+  .report-meta-badge { background: rgba(255,255,255,.15); border-radius: 20px;
+                        padding: .3rem 1rem; font-size: .8rem; font-weight: 600; }
+  .cover h1 { font-size: 2rem; font-weight: 700; margin-top: 1.5rem; }
+  .cover .client-name { font-size: 1.3rem; opacity: .85; }
+  .cover .report-sub { font-size: .9rem; opacity: .7; margin-top: .25rem; }
+  .section { padding: 2rem 3rem; }
+  .section + .section { border-top: 1px solid #f3f4f6; }
+  h2 { font-size: 1.35rem; font-weight: 700; color: #111827; margin-bottom: 1rem;
+        padding-bottom: .5rem; border-bottom: 2px solid #1a56db; display: inline-block; }
+  h3 { font-size: 1.1rem; font-weight: 600; color: #374151; margin: 1.25rem 0 .75rem; }
+  p { margin-bottom: .75rem; color: #374151; }
+  .metric-cards { display: grid; grid-template-columns: repeat(auto-fit,minmax(160px,1fr));
+                   gap: 1rem; margin: 1.25rem 0; }
+  .card { background: #f8fafc; border: 1px solid #e5e7eb; border-radius: 8px;
+           padding: 1.25rem; text-align: center; }
+  .card-value { font-size: 2rem; font-weight: 700; color: #1a56db; line-height: 1.1; }
+  .card-label { font-size: .82rem; color: #6b7280; margin-top: .25rem; font-weight: 500; }
+  .score-row { display: flex; align-items: center; gap: 2rem; margin: 1rem 0 1.5rem; }
+  .score-detail { flex: 1; }
+  .tier-badge { display: inline-block; padding: .3rem 1rem; border-radius: 20px;
+                 font-weight: 700; font-size: .9rem; color: white;
+                 background: #d97706; margin-bottom: .5rem; }
+  .key-finding { background: #f0f9ff; border-left: 4px solid #1a56db;
+                  padding: 1rem 1.25rem; border-radius: 4px; margin: 1rem 0; }
+  .methodology-note { background: #fffbeb; border: 1px solid #fcd34d;
+                       border-radius: 6px; padding: .75rem 1rem; font-size: .85rem;
+                       color: #92400e; margin: 1rem 0; }
+  table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+  th { background: #1a56db; color: white; padding: .6rem .75rem;
+        text-align: left; font-weight: 600; font-size: .82rem; }
+  td { padding: .55rem .75rem; border-bottom: 1px solid #f3f4f6; color: #374151; }
+  tr:nth-child(even) td { background: #f9fafb; }
+  .chart-container { margin: 1.25rem 0; overflow-x: auto; }
+  .surface-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+                   gap: 1rem; margin: 1rem 0; }
+  .surface-card { border: 1px solid #e5e7eb; border-radius: 8px; padding: 1rem; }
+  .surface-card h4 { font-size: .9rem; font-weight: 600; color: #374151; margin-bottom: .5rem; }
+  .rec-section h3 { border-left: 3px solid #1a56db; padding-left: .75rem; }
+  .footer { background: #f9fafb; padding: 1.5rem 3rem; font-size: .8rem;
+             color: #9ca3af; border-top: 1px solid #e5e7eb; text-align: center; }
+  .disclaimer { background: #fef3c7; border: 1px solid #f59e0b; border-radius: 6px;
+                 padding: 1rem 1.25rem; font-size: .82rem; color: #78350f; margin: 1rem 0; }
+  @media print {
+    body { background: white; }
+    .page { box-shadow: none; max-width: 100%; }
+    .cover { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    th { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- COVER -->
+  <div class="cover">
+    <div class="cover-top">
+      <div><svg xmlns='http://www.w3.org/2000/svg' width='120' height='32' viewBox='0 0 120 32'><rect width='120' height='32' rx='4' fill='#1a56db'/><text x='10' y='22' font-family='system-ui,sans-serif' font-weight='700' font-size='14' fill='white'>APEX</text><text x='58' y='22' font-family='system-ui,sans-serif' font-size='11' fill='#93c5fd'>Digital</text></svg></div>
+      <span class="report-meta-badge">Standard Audit</span>
+    </div>
+    <div>
+      <h1>AI Visibility Audit</h1>
+      <div class="client-name">Shopify</div>
+      <div class="report-sub">ecommerce platform &nbsp;·&nbsp; July 06, 2026 &nbsp;·&nbsp; Confidential</div>
+    </div>
+  </div>
+
+  <!-- EXECUTIVE SUMMARY -->
+  <div class="section">
+    <h2>Executive Summary</h2>
+    <div class="score-row">
+      <div><svg width="120" height="120" xmlns="http://www.w3.org/2000/svg" style="overflow:visible">
+  <path d="M 26.06 93.94 A 48 48 0 1 1 93.94 93.94" fill="none" stroke="#e5e7eb" stroke-width="14" stroke-linecap="round"/>
+  <path d="M 26.06 93.94 A 48 48 0 0 1 91.17 23.50" fill="none" stroke="#d97706" stroke-width="14" stroke-linecap="round"/>
+  <text x="60" y="66" font-family="system-ui,sans-serif" font-size="26"
+    font-weight="700" fill="#d97706" text-anchor="middle">65</text>
+  <text x="60" y="82" font-family="system-ui,sans-serif" font-size="10"
+    fill="#6b7280" text-anchor="middle">/ 100</text>
+</svg></div>
+      <div class="score-detail">
+        <div class="tier-badge">Moderate AI Visibility</div>
+        <p style="margin:.5rem 0">Your brand appears in some AI responses. Significant room to grow.</p>
+        <p style="font-size:.85rem;color:#6b7280">Score methodology: 40% overall SOV + 40% presence rate + 20% surface coverage</p>
+      </div>
+    </div>
+    <div class="metric-cards">
+      <div class="card">
+        <div class="card-value">85%</div>
+        <div class="card-label">Presence Rate<br>(% responses mentioning brand)</div>
+      </div>
+      <div class="card">
+        <div class="card-value">28.3%</div>
+        <div class="card-label">Share of Voice<br>(vs all brands audited)</div>
+      </div>
+      <div class="card">
+        <div class="card-value">100%</div>
+        <div class="card-label">Surface Coverage<br>(4/4 surfaces)</div>
+      </div>
+      <div class="card">
+        <div class="card-value">300</div>
+        <div class="card-label">Responses Analyzed<br>(25 prompts × 3 runs)</div>
+      </div>
+    </div>
+    <div class="key-finding">
+      <strong>Key finding:</strong> Shopify appears in <strong>85%</strong> of AI responses
+      across <strong>4 AI surfaces</strong> when buyers search for ecommerce platform.
+      Your overall share of voice is <strong>28.3%</strong> vs. the competitive set.
+      The recommendations section outlines the highest-leverage steps to close this gap.
+    </div>
+    <div class="methodology-note">
+      <strong>Methodology note:</strong> This audit used developer API sampling (3 runs per prompt × 25 prompts × 4 surfaces = 300 responses).
+      API responses may differ from consumer-facing ChatGPT, Gemini, or Perplexity interfaces.
+      Results are directional and date-stamped to July 06, 2026. AI visibility changes over time.
+    </div>
+  </div>
+
+  <!-- SHARE OF VOICE — OVERALL -->
+  <div class="section">
+    <h2>Share of Voice — Overall</h2>
+    <p>How often each brand appears across all 300 sampled AI responses.</p>
+    <div class="chart-container"><svg width="560" height="258" xmlns="http://www.w3.org/2000/svg" style="font-family:system-ui,sans-serif;overflow:visible">
+<text x="142" y="29" text-anchor="end" font-size="13" fill="#374151">Shopify</text>
+<rect x="150" y="10" width="345.0" height="28" rx="3" fill="#1a56db" opacity="1"/>
+<text x="501.0" y="29" font-size="13" font-weight="600" fill="#1a56db">28.3%</text>
+<text x="142" y="67" text-anchor="end" font-size="13" fill="#374151">WooCommerce</text>
+<rect x="150" y="48" width="236.5" height="28" rx="3" fill="#6b7280" opacity="0.65"/>
+<text x="392.50176678445223" y="67" font-size="13" font-weight="600" fill="#6b7280">19.4%</text>
+<text x="142" y="105" text-anchor="end" font-size="13" fill="#374151">BigCommerce</text>
+<rect x="150" y="86" width="215.8" height="28" rx="3" fill="#6b7280" opacity="0.65"/>
+<text x="371.7773851590106" y="105" font-size="13" font-weight="600" fill="#6b7280">17.7%</text>
+<text x="142" y="143" text-anchor="end" font-size="13" fill="#374151">Wix</text>
+<rect x="150" y="124" width="193.8" height="28" rx="3" fill="#6b7280" opacity="0.65"/>
+<text x="349.8339222614841" y="143" font-size="13" font-weight="600" fill="#6b7280">15.9%</text>
+<text x="142" y="181" text-anchor="end" font-size="13" fill="#374151">Squarespace</text>
+<rect x="150" y="162" width="165.8" height="28" rx="3" fill="#6b7280" opacity="0.65"/>
+<text x="321.79505300353355" y="181" font-size="13" font-weight="600" fill="#6b7280">13.6%</text>
+<text x="142" y="219" text-anchor="end" font-size="13" fill="#374151">Magento</text>
+<rect x="150" y="200" width="63.4" height="28" rx="3" fill="#6b7280" opacity="0.65"/>
+<text x="219.3922261484099" y="219" font-size="13" font-weight="600" fill="#6b7280">5.2%</text>
+</svg></div>
+    <table style="margin-top:1.25rem">
+      <thead><tr><th>Brand</th><th>Presence Rate</th><th>Share of Voice</th><th>Responses Mentioning Brand</th></tr></thead>
+      <tbody>
+        <tr style="background:#f0f9ff;font-weight:700">
+          <td>Shopify (your brand)</td>
+          <td>85%</td>
+          <td>28.3%</td>
+          <td>256</td>
+        </tr>
+        <tr style="">
+          <td>WooCommerce</td>
+          <td>59%</td>
+          <td>19.4%</td>
+          <td>176</td>
+        </tr>
+        <tr style="">
+          <td>BigCommerce</td>
+          <td>53%</td>
+          <td>17.7%</td>
+          <td>160</td>
+        </tr>
+        <tr style="">
+          <td>Wix</td>
+          <td>48%</td>
+          <td>15.9%</td>
+          <td>144</td>
+        </tr>
+        <tr style="">
+          <td>Squarespace</td>
+          <td>41%</td>
+          <td>13.6%</td>
+          <td>123</td>
+        </tr>
+        <tr style="">
+          <td>Magento</td>
+          <td>16%</td>
+          <td>5.2%</td>
+          <td>47</td>
+        </tr></tbody>
+    </table>
+  </div>
+
+  <!-- SHARE OF VOICE — BY SURFACE -->
+  <div class="section">
+    <h2>Share of Voice by AI Surface</h2>
+    <p>Brand visibility differs across surfaces. This chart shows Shopify's SOV vs. top competitors on each platform.</p>
+    <div class="chart-container"><svg width="790" height="270" xmlns="http://www.w3.org/2000/svg" style="font-family:system-ui,sans-serif;overflow:visible">
+<text x="10" y="120" font-size="11" fill="#6b7280" transform="rotate(-90,10,120)" text-anchor="middle">Share of Voice %</text>
+<line x1="130" y1="210.0" x2="780" y2="210.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="124" y="214.0" font-size="10" fill="#9ca3af" text-anchor="end">0%</text>
+<line x1="130" y1="165.0" x2="780" y2="165.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="124" y="169.0" font-size="10" fill="#9ca3af" text-anchor="end">25%</text>
+<line x1="130" y1="120.0" x2="780" y2="120.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="124" y="124.0" font-size="10" fill="#9ca3af" text-anchor="end">50%</text>
+<line x1="130" y1="75.0" x2="780" y2="75.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="124" y="79.0" font-size="10" fill="#9ca3af" text-anchor="end">75%</text>
+<line x1="130" y1="30.0" x2="780" y2="30.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="124" y="34.0" font-size="10" fill="#9ca3af" text-anchor="end">100%</text>
+<rect x="130" y="158.2" width="30" height="51.8" rx="2" fill="#1a56db" opacity="1"/>
+<text x="145" y="155.2" font-size="9" font-weight="600" fill="#1a56db" text-anchor="middle">29%</text>
+<rect x="164" y="175.1" width="30" height="34.9" rx="2" fill="#6b7280" opacity="0.6"/>
+<text x="179" y="172.1" font-size="9" font-weight="600" fill="#6b7280" text-anchor="middle">19%</text>
+<rect x="198" y="175.1" width="30" height="34.9" rx="2" fill="#9ca3af" opacity="0.6"/>
+<text x="213" y="172.1" font-size="9" font-weight="600" fill="#9ca3af" text-anchor="middle">19%</text>
+<rect x="232" y="182.5" width="30" height="27.5" rx="2" fill="#d1d5db" opacity="0.6"/>
+<text x="247" y="179.5" font-size="9" font-weight="600" fill="#d1d5db" text-anchor="middle">15%</text>
+<text x="198" y="226" font-size="11" fill="#374151" text-anchor="middle">Claude / Anthr…</text>
+<rect x="290" y="163.0" width="30" height="47.0" rx="2" fill="#1a56db" opacity="1"/>
+<text x="305" y="160.0" font-size="9" font-weight="600" fill="#1a56db" text-anchor="middle">26%</text>
+<rect x="324" y="176.7" width="30" height="33.3" rx="2" fill="#6b7280" opacity="0.6"/>
+<text x="339" y="173.7" font-size="9" font-weight="600" fill="#6b7280" text-anchor="middle">18%</text>
+<rect x="358" y="173.6" width="30" height="36.4" rx="2" fill="#9ca3af" opacity="0.6"/>
+<text x="373" y="170.6" font-size="9" font-weight="600" fill="#9ca3af" text-anchor="middle">20%</text>
+<rect x="392" y="178.3" width="30" height="31.7" rx="2" fill="#d1d5db" opacity="0.6"/>
+<text x="407" y="175.3" font-size="9" font-weight="600" fill="#d1d5db" text-anchor="middle">18%</text>
+<text x="358" y="226" font-size="11" fill="#374151" text-anchor="middle">Gemini / Google</text>
+<rect x="450" y="160.3" width="30" height="49.7" rx="2" fill="#1a56db" opacity="1"/>
+<text x="465" y="157.3" font-size="9" font-weight="600" fill="#1a56db" text-anchor="middle">28%</text>
+<rect x="484" y="178.3" width="30" height="31.7" rx="2" fill="#6b7280" opacity="0.6"/>
+<text x="499" y="175.3" font-size="9" font-weight="600" fill="#6b7280" text-anchor="middle">18%</text>
+<rect x="518" y="171.7" width="30" height="38.3" rx="2" fill="#9ca3af" opacity="0.6"/>
+<text x="533" y="168.7" font-size="9" font-weight="600" fill="#9ca3af" text-anchor="middle">21%</text>
+<rect x="552" y="188.2" width="30" height="21.8" rx="2" fill="#d1d5db" opacity="0.6"/>
+<text x="567" y="185.2" font-size="9" font-weight="600" fill="#d1d5db" text-anchor="middle">12%</text>
+<text x="518" y="226" font-size="11" fill="#374151" text-anchor="middle">ChatGPT / OpenAI</text>
+<rect x="610" y="154.4" width="30" height="55.6" rx="2" fill="#1a56db" opacity="1"/>
+<text x="625" y="151.4" font-size="9" font-weight="600" fill="#1a56db" text-anchor="middle">31%</text>
+<rect x="644" y="183.0" width="30" height="27.0" rx="2" fill="#6b7280" opacity="0.6"/>
+<text x="659" y="180.0" font-size="9" font-weight="600" fill="#6b7280" text-anchor="middle">15%</text>
+<rect x="678" y="180.5" width="30" height="29.5" rx="2" fill="#9ca3af" opacity="0.6"/>
+<text x="693" y="177.5" font-size="9" font-weight="600" fill="#9ca3af" text-anchor="middle">16%</text>
+<rect x="712" y="176.2" width="30" height="33.8" rx="2" fill="#d1d5db" opacity="0.6"/>
+<text x="727" y="173.2" font-size="9" font-weight="600" fill="#d1d5db" text-anchor="middle">19%</text>
+<text x="678" y="226" font-size="11" fill="#374151" text-anchor="middle">Perplexity</text>
+<rect x="130" y="240" width="12" height="12" rx="2" fill="#1a56db"/>
+<text x="146" y="250" font-size="11" fill="#374151">Shopify</text>
+<rect x="270" y="240" width="12" height="12" rx="2" fill="#6b7280"/>
+<text x="286" y="250" font-size="11" fill="#374151">BigCommerce</text>
+<rect x="410" y="240" width="12" height="12" rx="2" fill="#9ca3af"/>
+<text x="426" y="250" font-size="11" fill="#374151">WooCommerce</text>
+<rect x="550" y="240" width="12" height="12" rx="2" fill="#d1d5db"/>
+<text x="566" y="250" font-size="11" fill="#374151">Wix</text>
+</svg></div>
+  </div>
+
+  <!-- PER-SURFACE BREAKDOWN -->
+  <div class="section">
+    <h2>Per-Surface Breakdown — Shopify</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>AI Surface</th>
+          <th>Presence Rate</th>
+          <th>Share of Voice</th>
+          <th>Avg List Position</th>
+          <th>Citation Count</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="font-weight:600">Claude / Anthropic</td>
+          <td style="color:#059669;font-weight:600">85%</td>
+          <td>28.8%</td>
+          <td>222.7</td>
+          <td>11</td>
+        </tr>
+        <tr>
+          <td style="font-weight:600">Gemini / Google</td>
+          <td style="color:#059669;font-weight:600">83%</td>
+          <td>26.1%</td>
+          <td>66.4</td>
+          <td>3</td>
+        </tr>
+        <tr>
+          <td style="font-weight:600">ChatGPT / OpenAI</td>
+          <td style="color:#059669;font-weight:600">88%</td>
+          <td>27.6%</td>
+          <td>1.2</td>
+          <td>7</td>
+        </tr>
+        <tr>
+          <td style="font-weight:600">Perplexity</td>
+          <td style="color:#059669;font-weight:600">85%</td>
+          <td>30.9%</td>
+          <td>32.7</td>
+          <td>26</td>
+        </tr></tbody>
+    </table>
+  </div>
+
+  <!-- QUERY CATEGORY BREAKDOWN -->
+  <div class="section">
+    <h2>Query Category Breakdown</h2>
+    <p>Presence rate (% of responses mentioning Shopify) by query type and surface.</p>
+    <div style="overflow-x:auto">
+    <table>
+      <thead><tr><th>Query Category</th><th>Claude / Anthropic</th><th>Gemini / Google</th><th>ChatGPT / OpenAI</th><th>Perplexity</th></tr></thead>
+      <tbody><tr><td><strong>Best-of queries</strong></td><td>100%</td><td>100%</td><td>100%</td><td>96%</td></tr><tr><td><strong>Competitor comparisons</strong></td><td>11%</td><td>11%</td><td>0%</td><td>0%</td></tr><tr><td><strong>Brand vs. competitor</strong></td><td>100%</td><td>100%</td><td>100%</td><td>100%</td></tr><tr><td><strong>Brand evaluation</strong></td><td>100%</td><td>100%</td><td>100%</td><td>100%</td></tr><tr><td><strong>How-to / educational</strong></td><td>80%</td><td>60%</td><td>100%</td><td>90%</td></tr><tr><td><strong>Alternative searches</strong></td><td>100%</td><td>100%</td><td>100%</td><td>100%</td></tr><tr><td><strong>Use-case queries</strong></td><td>88%</td><td>88%</td><td>100%</td><td>100%</td></tr></tbody>
+    </table>
+    </div>
+  </div>
+
+  <!-- CITED SOURCE INTELLIGENCE -->
+  <div class="section">
+    <h2>Cited Source Intelligence</h2>
+    <p>Domains the AI surfaces cite most often when answering <em>ecommerce platform</em> queries.
+    These are the authoritative sources in this niche from the AI's perspective.
+    Building presence on these domains is a high-ROI GEO tactic.</p>
+    <table>
+      <thead><tr><th>#</th><th>Domain</th><th>Citation Count</th><th>% of Responses</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td><strong>youtube.com</strong></td>
+          <td>108</td>
+          <td>36.0%</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td><strong>reddit.com</strong></td>
+          <td>76</td>
+          <td>25.3%</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td><strong>ecomm.design</strong></td>
+          <td>53</td>
+          <td>17.7%</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td><strong>shopify.com</strong></td>
+          <td>52</td>
+          <td>17.3%</td>
+        </tr>
+        <tr>
+          <td>5</td>
+          <td><strong>websitebuilderexpert.com</strong></td>
+          <td>51</td>
+          <td>17.0%</td>
+        </tr>
+        <tr>
+          <td>6</td>
+          <td><strong>litextension.com</strong></td>
+          <td>49</td>
+          <td>16.3%</td>
+        </tr>
+        <tr>
+          <td>7</td>
+          <td><strong>wix.com</strong></td>
+          <td>28</td>
+          <td>9.3%</td>
+        </tr>
+        <tr>
+          <td>8</td>
+          <td><strong>bluehost.com</strong></td>
+          <td>28</td>
+          <td>9.3%</td>
+        </tr>
+        <tr>
+          <td>9</td>
+          <td><strong>printful.com</strong></td>
+          <td>27</td>
+          <td>9.0%</td>
+        </tr>
+        <tr>
+          <td>10</td>
+          <td><strong>stylefactoryproductions.com</strong></td>
+          <td>24</td>
+          <td>8.0%</td>
+        </tr>
+        <tr>
+          <td>11</td>
+          <td><strong>bigcommerce.com</strong></td>
+          <td>22</td>
+          <td>7.3%</td>
+        </tr>
+        <tr>
+          <td>12</td>
+          <td><strong>facebook.com</strong></td>
+          <td>21</td>
+          <td>7.0%</td>
+        </tr>
+        <tr>
+          <td>13</td>
+          <td><strong>objects.ws</strong></td>
+          <td>20</td>
+          <td>6.7%</td>
+        </tr>
+        <tr>
+          <td>14</td>
+          <td><strong>neilpatel.com</strong></td>
+          <td>19</td>
+          <td>6.3%</td>
+        </tr>
+        <tr>
+          <td>15</td>
+          <td><strong>tooltester.com</strong></td>
+          <td>19</td>
+          <td>6.3%</td>
+        </tr></tbody>
+    </table>
+  </div>
+
+  <!-- STRATEGIC RECOMMENDATIONS -->
+  <div class="section rec-section">
+    <h2>Strategic Recommendations</h2>
+    <p>Prioritized actions to improve Shopify's AI visibility, derived from the audit data.</p>
+    
+        <div style="margin-bottom:1.5rem;padding:1.25rem;border:1px solid #e5e7eb;border-left:4px solid #dc2626;border-radius:6px;background:#fff">
+          <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:.5rem">
+            <span style="background:#dc2626;color:white;padding:.15rem .6rem;border-radius:12px;font-size:.75rem;font-weight:700;text-transform:uppercase">High</span>
+            <h4 style="margin:0;font-size:1rem;color:#111827">Enhance Content Quality on Shopify Blog</h4>
+          </div>
+          <p style="margin:.5rem 0;color:#374151;line-height:1.6">Invest in creating high-quality, SEO-optimized content that addresses common ecommerce pain points and showcases Shopify&#x27;s features. This can improve organic search visibility and drive traffic from top cited domains like YouTube and Reddit. Regularly updating the blog will also keep the content fresh and relevant.</p>
+          <div style="display:flex;gap:1.5rem;margin-top:.75rem;font-size:.82rem;color:#6b7280">
+            <span><strong>Effort:</strong> Medium (3-6 months)</span>
+            <span><strong>Affects:</strong> [&#x27;Search Engines&#x27;, &#x27;Content Aggregators&#x27;]</span>
+            <span><strong>Impact:</strong> Increase AI Visibility Score by 10 points</span>
+          </div>
+        </div>
+        <div style="margin-bottom:1.5rem;padding:1.25rem;border:1px solid #e5e7eb;border-left:4px solid #dc2626;border-radius:6px;background:#fff">
+          <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:.5rem">
+            <span style="background:#dc2626;color:white;padding:.15rem .6rem;border-radius:12px;font-size:.75rem;font-weight:700;text-transform:uppercase">High</span>
+            <h4 style="margin:0;font-size:1rem;color:#111827">Leverage User-Generated Content</h4>
+          </div>
+          <p style="margin:.5rem 0;color:#374151;line-height:1.6">Encourage users to share their Shopify success stories on platforms like Reddit and YouTube. User-generated content can enhance credibility and increase engagement, leading to more backlinks and mentions. This strategy can capitalize on the existing presence rate and enhance brand visibility across AI surfaces.</p>
+          <div style="display:flex;gap:1.5rem;margin-top:.75rem;font-size:.82rem;color:#6b7280">
+            <span><strong>Effort:</strong> Medium (2-4 months)</span>
+            <span><strong>Affects:</strong> [&#x27;Social Media&#x27;, &#x27;Search Engines&#x27;]</span>
+            <span><strong>Impact:</strong> Increase Overall SOV by 5%</span>
+          </div>
+        </div>
+        <div style="margin-bottom:1.5rem;padding:1.25rem;border:1px solid #e5e7eb;border-left:4px solid #d97706;border-radius:6px;background:#fff">
+          <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:.5rem">
+            <span style="background:#d97706;color:white;padding:.15rem .6rem;border-radius:12px;font-size:.75rem;font-weight:700;text-transform:uppercase">Medium</span>
+            <h4 style="margin:0;font-size:1rem;color:#111827">Optimize for Featured Snippets</h4>
+          </div>
+          <p style="margin:.5rem 0;color:#374151;line-height:1.6">Identify key questions in the ecommerce niche and create targeted content aimed at capturing featured snippets. This can improve visibility in search results and drive traffic from platforms like websitebuilderexpert.com. Regularly auditing and updating this content will ensure it remains competitive.</p>
+          <div style="display:flex;gap:1.5rem;margin-top:.75rem;font-size:.82rem;color:#6b7280">
+            <span><strong>Effort:</strong> Medium (3 months)</span>
+            <span><strong>Affects:</strong> [&#x27;Search Engines&#x27;]</span>
+            <span><strong>Impact:</strong> Increase AI Visibility Score by 8 points</span>
+          </div>
+        </div>
+        <div style="margin-bottom:1.5rem;padding:1.25rem;border:1px solid #e5e7eb;border-left:4px solid #d97706;border-radius:6px;background:#fff">
+          <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:.5rem">
+            <span style="background:#d97706;color:white;padding:.15rem .6rem;border-radius:12px;font-size:.75rem;font-weight:700;text-transform:uppercase">Medium</span>
+            <h4 style="margin:0;font-size:1rem;color:#111827">Develop Strategic Partnerships for Backlinks</h4>
+          </div>
+          <p style="margin:.5rem 0;color:#374151;line-height:1.6">Form partnerships with high-authority sites in the ecommerce space, such as ecomm.design and litextension.com, to gain backlinks. This can enhance domain authority and improve search rankings. Collaborating on content or co-hosting webinars can also drive traffic and engagement.</p>
+          <div style="display:flex;gap:1.5rem;margin-top:.75rem;font-size:.82rem;color:#6b7280">
+            <span><strong>Effort:</strong> High (6-12 months)</span>
+            <span><strong>Affects:</strong> [&#x27;Search Engines&#x27;, &#x27;Content Aggregators&#x27;]</span>
+            <span><strong>Impact:</strong> Increase Overall SOV by 7%</span>
+          </div>
+        </div>
+        <div style="margin-bottom:1.5rem;padding:1.25rem;border:1px solid #e5e7eb;border-left:4px solid #059669;border-radius:6px;background:#fff">
+          <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:.5rem">
+            <span style="background:#059669;color:white;padding:.15rem .6rem;border-radius:12px;font-size:.75rem;font-weight:700;text-transform:uppercase">Low</span>
+            <h4 style="margin:0;font-size:1rem;color:#111827">Enhance Local SEO Efforts</h4>
+          </div>
+          <p style="margin:.5rem 0;color:#374151;line-height:1.6">Focus on optimizing Shopify&#x27;s local SEO to attract more regional businesses. This includes creating localized content and ensuring accurate listings on local directories. While this may not drastically impact overall visibility, it can enhance brand presence in local searches.</p>
+          <div style="display:flex;gap:1.5rem;margin-top:.75rem;font-size:.82rem;color:#6b7280">
+            <span><strong>Effort:</strong> Low (1-3 months)</span>
+            <span><strong>Affects:</strong> [&#x27;Local Search Engines&#x27;]</span>
+            <span><strong>Impact:</strong> Increase AI Visibility Score by 5 points</span>
+          </div>
+        </div>
+        <div style="margin-bottom:1.5rem;padding:1.25rem;border:1px solid #e5e7eb;border-left:4px solid #059669;border-radius:6px;background:#fff">
+          <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:.5rem">
+            <span style="background:#059669;color:white;padding:.15rem .6rem;border-radius:12px;font-size:.75rem;font-weight:700;text-transform:uppercase">Low</span>
+            <h4 style="margin:0;font-size:1rem;color:#111827">Utilize Video Content for Engagement</h4>
+          </div>
+          <p style="margin:.5rem 0;color:#374151;line-height:1.6">Create engaging video content showcasing Shopify features, customer testimonials, and tutorials to be shared on YouTube and social media. Video content can improve user engagement and shareability, potentially driving traffic from platforms where Shopify is already mentioned.</p>
+          <div style="display:flex;gap:1.5rem;margin-top:.75rem;font-size:.82rem;color:#6b7280">
+            <span><strong>Effort:</strong> Medium (3-6 months)</span>
+            <span><strong>Affects:</strong> [&#x27;Social Media&#x27;, &#x27;Video Platforms&#x27;]</span>
+            <span><strong>Impact:</strong> Increase Overall SOV by 3%</span>
+          </div>
+        </div>
+  </div>
+
+  <!-- METHODOLOGY -->
+  <div class="section">
+    <h2>Methodology &amp; Limitations</h2>
+    <div class="disclaimer">
+      <strong>Important:</strong> This report uses API-level sampling, not direct consumer interface monitoring.
+      Responses from the developer APIs (OpenAI, Anthropic, Gemini, Perplexity) and DataForSEO's AI Overview
+      capture may differ from what end-users see in ChatGPT, Gemini app, or Perplexity's interface.
+      This is a directional signal, not a census. AI visibility changes as models update.
+    </div>
+    <h3>Data collection</h3>
+    <p>Prompts: 25 buyer-intent queries across 7 categories (best_of, comparison, brand_comparison, brand_eval, how_to, alternatives, use_case).</p>
+    <p>Surfaces: Claude / Anthropic, Gemini / Google, ChatGPT / OpenAI, Perplexity.</p>
+    <p>Runs per prompt per surface: 3 (to account for response variance).</p>
+    <p>Total responses analyzed: 300.</p>
+    <p>Audit date: July 06, 2026. All data is point-in-time.</p>
+    <h3>Scoring methodology</h3>
+    <p><strong>Presence Rate:</strong> Percentage of responses that mention the brand name or domain.</p>
+    <p><strong>Share of Voice:</strong> Brand's share of all brand mentions across responses (relative to the competitive set).</p>
+    <p><strong>Average List Position:</strong> Where the brand appears in numbered/bulleted recommendation lists (1 = first mentioned).</p>
+    <p><strong>AI Visibility Score (0–100):</strong> Composite: 40% SOV + 40% presence rate + 20% surface coverage.</p>
+    <h3>Why API sampling?</h3>
+    <p>Consumer AI surfaces (ChatGPT, Gemini app) do not offer stable, ToS-compliant programmatic access
+    at scale. API sampling is the industry-standard approach used by all major GEO tracking tools.
+    The results are directional and correlate strongly with consumer surface behavior for informational queries.</p>
+    <h3>Re-run cadence</h3>
+    <p>AI visibility changes as models update, citations shift, and new content is indexed.
+    We recommend re-running this audit every 4–8 weeks, or after significant content changes.</p>
+  </div>
+
+  <div class="footer">
+    <p>Confidential — prepared by Apex Digital Agency for client use only</p>
+    <p>hello@apexdigital.agency</p>
+    <p>AI Visibility Audit · July 06, 2026 · 25 prompts · 4 surfaces · 300 responses</p>
+  </div>
+
+</div>
+</body>
+</html>
