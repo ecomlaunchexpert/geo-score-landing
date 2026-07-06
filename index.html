@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Visibility Audits for Agencies — GEO Score</title>
+<meta name="description" content="White-label AI visibility (GEO) audits for marketing agencies. Find out if your clients show up in ChatGPT, Claude, Gemini, and Perplexity. Starting at $99.">
+<style>
+  :root {
+    --bg: #0b0f14;
+    --bg-panel: #121826;
+    --bg-panel-2: #182131;
+    --border: #24304a;
+    --text: #eaf0fb;
+    --text-dim: #9fb0c9;
+    --accent: #5b8cff;
+    --accent-2: #34d1a0;
+    --warn: #ffb454;
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --bg: #f6f8fc;
+      --bg-panel: #ffffff;
+      --bg-panel-2: #eef2fa;
+      --border: #dde5f2;
+      --text: #10192c;
+      --text-dim: #52627c;
+      --accent: #2d5fe0;
+      --accent-2: #0f9d72;
+      --warn: #b4690e;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.55;
+  }
+  a { color: var(--accent); }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 0 24px; }
+  header.top {
+    padding: 18px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  header.top .wrap { display: flex; align-items: center; justify-content: space-between; }
+  .logo { font-weight: 800; letter-spacing: 0.2px; font-size: 18px; }
+  .logo span { color: var(--accent); }
+  nav a { color: var(--text-dim); text-decoration: none; margin-left: 22px; font-size: 14px; }
+  nav a:hover { color: var(--text); }
+
+  .hero { padding: 64px 0 40px; text-align: center; }
+  .eyebrow {
+    display: inline-block; font-size: 13px; font-weight: 600; letter-spacing: 0.4px;
+    color: var(--accent-2); background: rgba(52,209,160,0.12); border: 1px solid rgba(52,209,160,0.35);
+    padding: 5px 12px; border-radius: 999px; margin-bottom: 18px;
+  }
+  h1 { font-size: 40px; line-height: 1.15; margin: 0 0 18px; letter-spacing: -0.5px; }
+  .sub { font-size: 18px; color: var(--text-dim); max-width: 620px; margin: 0 auto 30px; }
+  .cta-row { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-bottom: 8px; }
+  .btn {
+    display: inline-block; padding: 13px 24px; border-radius: 10px; font-weight: 700; font-size: 15px;
+    text-decoration: none; border: 1px solid transparent; cursor: pointer;
+  }
+  .btn-primary { background: var(--accent); color: white; }
+  .btn-primary:hover { filter: brightness(1.08); }
+  .btn-ghost { background: transparent; color: var(--text); border-color: var(--border); }
+  .btn-ghost:hover { border-color: var(--accent); }
+  .fineprint { font-size: 13px; color: var(--text-dim); margin-top: 10px; }
+
+  section { padding: 44px 0; border-top: 1px solid var(--border); }
+  h2 { font-size: 26px; margin: 0 0 8px; letter-spacing: -0.3px; }
+  .lede { color: var(--text-dim); font-size: 16px; max-width: 680px; margin: 0 0 28px; }
+
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  @media (max-width: 820px) { .cards { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--bg-panel); border: 1px solid var(--border); border-radius: 14px; padding: 22px;
+  }
+  .card h3 { margin: 0 0 4px; font-size: 15px; color: var(--text-dim); font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+  .card .icon { font-size: 22px; margin-bottom: 10px; }
+  .card p { margin: 6px 0 0; color: var(--text-dim); font-size: 14px; }
+
+  .pricing { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  @media (max-width: 820px) { .pricing { grid-template-columns: 1fr; } }
+  .tier {
+    background: var(--bg-panel); border: 1px solid var(--border); border-radius: 16px; padding: 26px;
+    display: flex; flex-direction: column;
+  }
+  .tier.featured { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; position: relative; }
+  .tier.featured::before {
+    content: "MOST POPULAR"; position: absolute; top: -11px; left: 50%; transform: translateX(-50%);
+    background: var(--accent); color: white; font-size: 11px; font-weight: 800; letter-spacing: 0.5px;
+    padding: 3px 10px; border-radius: 999px;
+  }
+  .tier .name { font-size: 15px; font-weight: 700; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.4px; }
+  .tier .price { font-size: 40px; font-weight: 800; margin: 8px 0 2px; }
+  .tier .price small { font-size: 15px; font-weight: 500; color: var(--text-dim); }
+  .tier .desc { color: var(--text-dim); font-size: 13px; margin-bottom: 16px; }
+  .tier ul { list-style: none; padding: 0; margin: 0 0 20px; flex-grow: 1; }
+  .tier li { padding: 7px 0; font-size: 14px; border-top: 1px solid var(--border); }
+  .tier li:first-child { border-top: none; }
+  .tier li::before { content: "✓ "; color: var(--accent-2); font-weight: 800; }
+  .tier .btn { text-align: center; width: 100%; }
+
+  .steps { counter-reset: step; display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
+  @media (max-width: 820px) { .steps { grid-template-columns: 1fr; } }
+  .step { background: var(--bg-panel); border: 1px solid var(--border); border-radius: 14px; padding: 20px; }
+  .step .num {
+    counter-increment: step; display: inline-flex; align-items: center; justify-content: center;
+    width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: white;
+    font-weight: 800; font-size: 13px; margin-bottom: 10px;
+  }
+  .step .num::before { content: counter(step); }
+
+  .samples { display: flex; gap: 14px; flex-wrap: wrap; }
+  .sample-card {
+    flex: 1; min-width: 220px; background: var(--bg-panel); border: 1px solid var(--border);
+    border-radius: 14px; padding: 18px; text-decoration: none; color: var(--text); display: block;
+  }
+  .sample-card:hover { border-color: var(--accent); }
+  .sample-card .brand { font-weight: 700; font-size: 16px; }
+  .sample-card .meta { color: var(--text-dim); font-size: 13px; margin-top: 4px; }
+  .sample-card .arrow { color: var(--accent); font-size: 13px; margin-top: 10px; font-weight: 700; }
+
+  .honest { background: var(--bg-panel-2); border: 1px solid var(--border); border-radius: 14px; padding: 22px; }
+  .honest h3 { margin-top: 0; }
+
+  .faq details {
+    background: var(--bg-panel); border: 1px solid var(--border); border-radius: 12px;
+    padding: 14px 18px; margin-bottom: 10px;
+  }
+  .faq summary { cursor: pointer; font-weight: 700; font-size: 15px; }
+  .faq p { color: var(--text-dim); margin: 10px 0 0; font-size: 14px; }
+
+  footer { padding: 34px 0 50px; color: var(--text-dim); font-size: 13px; text-align: center; }
+  footer a { color: var(--text-dim); }
+
+  .final-cta { text-align: center; }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="logo">GEO <span>Score</span></div>
+    <nav>
+      <a href="#pricing">Pricing</a>
+      <a href="#samples">Sample Report</a>
+      <a href="#how">How it works</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow">For SEO &amp; marketing agencies</span>
+    <h1>Your clients are asking if they show up in ChatGPT.<br>Do you have an answer?</h1>
+    <p class="sub">White-label AI Visibility (GEO) audits, delivered under your brand. One flat fee, no subscription, ready to hand to your client. Starting at $99.</p>
+    <div class="cta-row">
+      <a href="#pricing" class="btn btn-primary">See pricing</a>
+      <a href="#samples" class="btn btn-ghost">View a real sample report</a>
+    </div>
+    <div class="fineprint">Real audits, real citations — not a mockup. See the HubSpot &amp; Shopify samples below.</div>
+  </div>
+</section>
+
+<section id="what">
+  <div class="wrap">
+    <h2>What you get</h2>
+    <p class="lede">A detailed AI visibility report, white-labeled under your agency's brand, that you hand directly to your client — no SaaS login, no annual commitment.</p>
+    <div class="cards">
+      <div class="card">
+        <div class="icon">📊</div>
+        <h3>AI Visibility Score</h3>
+        <p>0–100 score across ChatGPT, Claude, Gemini, and Perplexity — built from real, live queries, not guesswork.</p>
+      </div>
+      <div class="card">
+        <div class="icon">⚖️</div>
+        <h3>Share of Voice</h3>
+        <p>How often your client's brand appears vs. named competitors, broken down by AI surface and query category.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🔗</div>
+        <h3>Cited Source Intelligence</h3>
+        <p>Which sites the AIs actually cite in your client's niche — your ready-made link-building target list.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🎯</div>
+        <h3>Query-by-Query Breakdown</h3>
+        <p>Buyer-intent prompts across real category types, so every score traces back to a real question a buyer asked.</p>
+      </div>
+      <div class="card">
+        <div class="icon">✅</div>
+        <h3>Prioritized Recommendations</h3>
+        <p>Specific, tied-to-the-data actions — not generic SEO advice repackaged as "AI strategy."</p>
+      </div>
+      <div class="card">
+        <div class="icon">🔍</div>
+        <h3>Honest Methodology</h3>
+        <p>We disclose exactly how this is measured. That's a trust asset with your client, not a footnote.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <h2>Pricing</h2>
+    <p class="lede">One flat fee per audit. No subscription required. Most agencies mark up 2–3× when reselling to their client.</p>
+    <div class="pricing">
+      <div class="tier">
+        <div class="name">Starter Audit</div>
+        <div class="price">$99</div>
+        <div class="desc">Proof-of-concept &amp; outreach door-opener</div>
+        <ul>
+          <li>25 buyer-intent prompts</li>
+          <li>3 AI surfaces (ChatGPT, Gemini, Perplexity)</li>
+          <li>3 runs per prompt</li>
+          <li>Competitor SOV (up to 3)</li>
+          <li>Full white-label HTML report</li>
+          <li>24-hour turnaround</li>
+        </ul>
+        <a href="#" class="btn btn-ghost stripe-link" data-tier="starter">Order Starter — $99</a>
+      </div>
+      <div class="tier featured">
+        <div class="name">Standard Audit</div>
+        <div class="price">$249</div>
+        <div class="desc">Full client audits &amp; retainer conversations</div>
+        <ul>
+          <li>50 buyer-intent prompts</li>
+          <li>4 AI surfaces (+ Claude)</li>
+          <li>3 runs per prompt</li>
+          <li>Competitor SOV (up to 5)</li>
+          <li>Per-surface breakdown + citation inventory</li>
+          <li>1-page teaser mini-scan included</li>
+          <li>48-hour turnaround</li>
+        </ul>
+        <a href="#" class="btn btn-primary stripe-link" data-tier="standard">Order Standard — $249</a>
+      </div>
+      <div class="tier">
+        <div class="name">Strategy Audit</div>
+        <div class="price">$499</div>
+        <div class="desc">High-value clients &amp; competitive accounts</div>
+        <ul>
+          <li>Everything in Standard, plus:</li>
+          <li>Prompts custom-built for the client's niche</li>
+          <li>Content gap analysis</li>
+          <li>Top-10 cited-source outreach priority list</li>
+          <li>Written strategy Q&amp;A (async)</li>
+          <li>72-hour turnaround</li>
+        </ul>
+        <a href="#" class="btn btn-ghost stripe-link" data-tier="strategy">Order Strategy — $499</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="samples">
+  <div class="wrap">
+    <h2>See a real sample report</h2>
+    <p class="lede">Not a mockup — these are full audits run on public brands using the live pipeline: real API queries, real citations, real scores.</p>
+    <div class="samples">
+      <a class="sample-card" href="/samples/shopify-showcase-report.html">
+        <div class="brand">Shopify</div>
+        <div class="meta">300 live queries · 4 AI surfaces · 0 errors</div>
+        <div class="arrow">View full report →</div>
+      </a>
+      <a class="sample-card" href="/samples/hubspot-showcase-report.html">
+        <div class="brand">HubSpot</div>
+        <div class="meta">300 live queries · 4 AI surfaces</div>
+        <div class="arrow">View full report →</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="num"></div>
+        <h3 style="margin:0 0 6px;font-size:16px;">Submit your order</h3>
+        <p style="color:var(--text-dim);font-size:14px;margin:0;">A short brief (5 minutes): client domain, niche, top 3–5 competitors.</p>
+      </div>
+      <div class="step">
+        <div class="num"></div>
+        <h3 style="margin:0 0 6px;font-size:16px;">We run the audit</h3>
+        <p style="color:var(--text-dim);font-size:14px;margin:0;">Our pipeline queries live AI surfaces with buyer-intent prompts — automated, consistent, reproducible.</p>
+      </div>
+      <div class="step">
+        <div class="num"></div>
+        <h3 style="margin:0 0 6px;font-size:16px;">You receive the report</h3>
+        <p style="color:var(--text-dim);font-size:14px;margin:0;">A white-labeled HTML/PDF report with your agency's logo and colors — ready to send or present.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="honest">
+  <div class="wrap">
+    <div class="honest">
+      <h3>The honest bit (this is intentional)</h3>
+      <p style="color:var(--text-dim);margin:0 0 10px;">We use <strong>developer API sampling</strong>, not live consumer interfaces. The data comes from the same APIs other GEO tools use — not scraping ChatGPT's UI. Consumer-facing surfaces may vary from these results.</p>
+      <p style="color:var(--text-dim);margin:0;">We say this upfront because agencies who understand this use the data correctly with their clients. That's why the methodology section ships in every report — a trust asset, not a footnote.</p>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="faq">
+  <div class="wrap">
+    <h2>Questions</h2>
+    <details>
+      <summary>How long does the audit take?</summary>
+      <p>24–72 hours depending on tier. We confirm exact timing when you order.</p>
+    </details>
+    <details>
+      <summary>Is this a subscription?</summary>
+      <p>No. Each audit is a one-time purchase. A monthly re-run retainer ($99–299/mo) is available separately once you've seen the first report.</p>
+    </details>
+    <details>
+      <summary>What format is the report?</summary>
+      <p>HTML, print-ready to PDF. Need a slide-deck or Canva export? Ask — that's a custom add-on.</p>
+    </details>
+    <details>
+      <summary>Can I resell this to my client at a higher price?</summary>
+      <p>That's the model. Most agencies mark up 2–3×. We don't set your client-facing pricing.</p>
+    </details>
+    <details>
+      <summary>What if I want a custom competitor set or extra prompts?</summary>
+      <p>Tell us in your order brief — the Standard and Strategy tiers both support custom competitor lists.</p>
+    </details>
+  </div>
+</section>
+
+<section class="final-cta">
+  <div class="wrap">
+    <h2>Ready to see where your client stands?</h2>
+    <p class="lede" style="margin-left:auto;margin-right:auto;">Order a Starter audit today and have a real, client-ready report in 24 hours.</p>
+    <a href="#pricing" class="btn btn-primary">See pricing &amp; order</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>GEO Score · AI Visibility Audits for Agencies</p>
+    <p>Questions? <a href="mailto:chris@johnstonops.com">chris@johnstonops.com</a></p>
+    <p style="margin-top:14px;">Methodology: API-based sampling. Directional results, point-in-time and date-stamped. Not affiliated with OpenAI, Anthropic, Google, or Perplexity.</p>
+  </div>
+</footer>
+
+</body>
+</html>
